@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "funding-collector"
+version = "0.4.3"
+description = "Collect crypto perpetual funding rates from 20 exchanges (Binance, Bybit, OKX, Bitget, MEXC, Hyperliquid, Gate.io, dYdX v4, Bitfinex, Kraken Futures, BingX, BitMEX, KuCoin Futures, HTX, Phemex, BTSE, Coinbase International, Deribit, WhiteBit, Backpack) into a normalized SQLite schema."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "funding_collector contributors" }]
+keywords = ["crypto", "trading", "funding-rate", "perpetual", "arbitrage", "binance", "bybit", "okx"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = [
+    "requests>=2.28",
+]
+
+[project.urls]
+Homepage = "https://github.com/CHANGEME/funding-collector"
+Issues = "https://github.com/CHANGEME/funding-collector/issues"
+
+[project.scripts]
+funding-collector = "funding_collector.collector:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
